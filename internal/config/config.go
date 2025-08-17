@@ -4,15 +4,17 @@ import (
 	"flag"
 	"log"
 	"os"
-
 	"github.com/ilyakaznacheev/cleanenv"
 )
 
+// go struct with tags which tells us 
+// here if yaml is configurable then parser can look for env variables.
 type HTTPServer struct {
 	Address string `yaml:"address" env-required:"true"`
 }
 
-// These are called struct tags which are written inside ``
+// `` : These are called struct tags which are written inside. 
+// these helps us to parse yaml and map things accordingly
 // env-default:"production" -> this sets the env default as production
 //                             if any env is not given
 
@@ -50,3 +52,12 @@ func MustLoad() *Config {
 
 	return &cfg
 }
+/*
+What all things we are doing here :
+-Check CONFIG_PATH env var → if set, use it.
+-Else, check -config CLI flag.
+-If still empty → crash.
+-Validate file exists.
+-Parse YAML → struct.
+-Return ready-to-use configuration object for rest of app.
+*/
